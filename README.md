@@ -21,7 +21,8 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 ## Required and optional dependencies
 
 - **Required:** Paper matching the selected build, a compatible Java runtime, and the matching **MiraCore** version.
-- **Optional:** MiraSpawners for native spawner rewards, Holograms for floating labels, PlaceholderAPI, MiraNPC and MiraCosmetics.
+- **Optional:** MiraSpawners for native spawner rewards, DecentHolograms for floating crate labels, PlaceholderAPI, MiraNPC and MiraCosmetics.
+- **Hologram integration note:** DecentHolograms is an optional soft dependency. Plugin load order is declared here; displaying labels through its API still requires a compatible integration and must be verified in-game.
 - **Standalone status:** The project still declares a hard MiraCore dependency. A separately packaged JAR is not automatically dependency-free; removing MiraCore is a separate task.
 - When installing on 1.18.2, use `MiraCore_1.18.2.jar`. For native spawner rewards, use `MiraSpawners_1.18.2.jar`.
 
