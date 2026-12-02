@@ -9,10 +9,10 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCrates_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Crates/releases/download/dev-1.18.2/MiraCrates_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCrates_1.21.11-26.3.jar` | [Modern releases (26.3 CI pending)](https://github.com/FiveSOCE/Mira-Crates/releases) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCrates_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Crates/releases/download/compat-modern-1.21.11-26.3/MiraCrates_1.21.11-26.3.jar) |
 
 
-**Build status:** The 26.3 modern build and direct JAR download are pending successful GitHub Actions compilation and release asset verification. The 1.18.2 release is unchanged. Startup and gameplay testing on Paper 26.3 remain outstanding.
+**Build status:** CI compiled against Paper 1.21.11 and Paper 26.3 and verified the release asset. DecentHolograms integration requires in-game testing.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
