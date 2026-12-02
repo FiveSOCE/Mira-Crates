@@ -9,10 +9,10 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCrates_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Crates/releases/download/dev-1.18.2/MiraCrates_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCrates_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Crates/releases/download/compat-modern-1.21.11-26.2/MiraCrates_1.21.11-26.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCrates_1.21.11-26.3.jar` | [Modern releases (26.3 CI pending)](https://github.com/FiveSOCE/Mira-Crates/releases) |
 
 
-**Build status:** Download links above identify published version-specific artifacts where available. Where only GitHub Actions or Releases is listed, a direct version-specific JAR has not been verified. Compilation does not establish in-game compatibility; intermediate versions 1.19–1.21.10 are not verified unless specifically documented.
+**Build status:** The 26.3 modern build and direct JAR download are pending successful GitHub Actions compilation and release asset verification. The 1.18.2 release is unchanged. Startup and gameplay testing on Paper 26.3 remain outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -22,7 +22,7 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 
 - **Required:** Paper matching the selected build, a compatible Java runtime, and the matching **MiraCore** version.
 - **Optional:** MiraSpawners for native spawner rewards, DecentHolograms for floating crate labels, PlaceholderAPI, MiraNPC and MiraCosmetics.
-- **Hologram integration note:** DecentHolograms is an optional soft dependency. Plugin load order is declared here; displaying labels through its API still requires a compatible integration and must be verified in-game.
+- **Hologram integration:** Modern MiraCrates uses the DecentHolograms 2.10.2 API to create temporary per-crate floating-name holograms and remove them on crate removal, reload and shutdown. DecentHolograms remains optional: crates work without it, but floating labels require it enabled. Previous vanilla TextDisplay labels are cleaned up automatically. This functionality still requires in-game verification.
 - **Standalone status:** The project still declares a hard MiraCore dependency. A separately packaged JAR is not automatically dependency-free; removing MiraCore is a separate task.
 - When installing on 1.18.2, use `MiraCore_1.18.2.jar`. For native spawner rewards, use `MiraSpawners_1.18.2.jar`.
 
@@ -39,6 +39,15 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 | `miracrates.admin` | OP | Admin crate and key tools |
 | `miracrates.use` | Everyone | Open crates with valid keys |
 | `miracrates.preview` | Everyone | Preview crates with left-click |
+
+## DecentHolograms integration (modern build)
+
+- Set `holograms.enabled: true` to display a crate's configured display name above placed crates.
+- Adjust `holograms.height` to change the label's vertical offset (default `1.65`).
+- Holograms are temporary and recreated from saved crate locations on server start or `/mcrates reload`; no permanent DecentHolograms files are needed.
+- Crate placement, rename/update, removal, plugin shutdown and configuration reload synchronize the associated label.
+- The old warning about the missing `Holograms` plugin is replaced with a DecentHolograms availability check.
+- Running without DecentHolograms does not prevent crates from functioning.
 
 ## Core Features
 
