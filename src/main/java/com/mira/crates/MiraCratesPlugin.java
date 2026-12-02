@@ -17,7 +17,7 @@ import com.mira.crates.service.*;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraCratesPlugin extends JavaPlugin {
+public class MiraCratesPlugin extends JavaPlugin {
     private MiraCore core;
     private DefinitionService definitions;
     private PlayerDataService playerData;
@@ -39,6 +39,7 @@ public final class MiraCratesPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraCrates");
         saveDefaultConfig();
         migrateConfiguration();
         core = MiraCoreProvider.require();
@@ -60,7 +61,7 @@ public final class MiraCratesPlugin extends JavaPlugin {
         editor = new EditorMenuService(core, definitions, locations, previews, crateEditor, crateItems, keys, modes);
         api = new MiraCratesApiImpl(definitions, keys, openings);
 
-        core.modules().register(this, "MiraCrates");
+        core.modules().register(this, "ValkyriaCrates");
         core.services().register(MiraCratesApi.class, api);
 
         getServer().getPluginManager().registerEvents(new MenuListener(this, editor, crateEditor, previews), this);
@@ -72,7 +73,7 @@ public final class MiraCratesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new AdminCrateChangeListener(this, core, definitions, locations, crateItems, holograms), this);
 
         MiraCratesCommand command = new MiraCratesCommand(this, core, definitions, keys, rewards, openings, previews, editor, crateItems, locations, holograms);
-        PluginCommand pluginCommand = getCommand("miracrates");
+        PluginCommand pluginCommand = getCommand("valkyriacrates");
         if (pluginCommand == null) {
             core.modules().setHealth(this, ModuleHealth.UNHEALTHY, "miracrates command missing from plugin.yml");
             throw new IllegalStateException("miracrates command missing from plugin.yml");
@@ -94,7 +95,7 @@ public final class MiraCratesPlugin extends JavaPlugin {
 
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Random/multi-win crates, choose-your-reward crates, rare-win broadcasts, jackpot data and seasonal windows ready");
-        getLogger().info("MiraCrates v" + getPluginMeta().getVersion() + " enabled with " + definitions.crates().size() + " crate definitions.");
+        getLogger().info("ValkyriaCrates v" + getPluginMeta().getVersion() + " enabled with " + definitions.crates().size() + " crate definitions.");
     }
 
     @Override
