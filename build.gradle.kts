@@ -10,6 +10,7 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
+    maven("https://jitpack.io")
 }
 
 val miraCoreVersion = "0.4.1"
@@ -45,6 +46,7 @@ val bytecodeJavaVersion = providers.gradleProperty("bytecodeJavaVersion").map(St
 dependencies {
     compileOnly("io.papermc.paper:paper-api:${paperApiVersion.get()}")
     compileOnly("me.clip:placeholderapi:2.11.6")
+    compileOnly("com.github.decentsoftware-eu:decentholograms:2.10.2")
     compileOnly(files(miraCoreJar))
     compileOnly(files(miraSpawnersJar))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
@@ -61,7 +63,7 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test { useJUnitPlatform() }
 
-tasks.jar { archiveFileName.set("MiraCrates_1.21.11-26.2.jar") }
+tasks.jar { archiveFileName.set("MiraCrates_1.21.11-26.3.jar") }
 
 
 tasks.processResources {
