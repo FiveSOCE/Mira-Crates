@@ -37,8 +37,8 @@ public final class CrateHologramService {
         this.plugin = plugin;
         this.definitions = definitions;
         this.locations = locations;
-        this.legacyMarkerKey = new NamespacedKey(plugin, "crate_hologram");
-        this.legacyBlockKey = new NamespacedKey(plugin, "crate_hologram_block");
+        this.legacyMarkerKey = new NamespacedKey("miracrates", "crate_hologram");
+        this.legacyBlockKey = new NamespacedKey("miracrates", "crate_hologram_block");
         this.enabled = plugin.getConfig().getBoolean("holograms.enabled", true);
         this.height = plugin.getConfig().getDouble("holograms.height", 1.65D);
     }
