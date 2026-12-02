@@ -11,7 +11,7 @@ softdepend: [MiraSpawners, DecentHolograms, PlaceholderAPI, MiraNPC, MiraCosmeti
 commands:
   valkyriacrates:
     description: ValkyriaCrates administration and diagnostics.
-    usage: /miracrates [create|givecrate|remove|change|help]
+    usage: /valkyriacrates [create|givecrate|remove|change|help]
     aliases: [miracrates, mcrates, mcrate]
     permission: miracrates.admin
   mcrateskey:
@@ -30,3 +30,18 @@ permissions:
   miracrates.preview:
     description: Allows previewing physical crate rewards by left-clicking them.
     default: true
+  valkyriacrates.admin:
+    description: Valkyria compatibility alias for miracrates.admin.
+    default: op
+    children:
+      miracrates.admin: true
+  valkyriacrates.use:
+    description: Valkyria compatibility alias for miracrates.use.
+    default: true
+    children:
+      miracrates.use: true
+  valkyriacrates.preview:
+    description: Valkyria compatibility alias for miracrates.preview.
+    default: true
+    children:
+      miracrates.preview: true
