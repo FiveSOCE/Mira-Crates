@@ -31,7 +31,7 @@ public final class KeyService {
         this.core = core;
         this.definitions = definitions;
         this.playerData = playerData;
-        this.keyIdKey = new NamespacedKey(plugin, "crate_key_id");
+        this.keyIdKey = new NamespacedKey("miracrates", "crate_key_id");
     }
 
     public Optional<ItemStack> create(String keyId, int amount) {
@@ -121,7 +121,7 @@ public final class KeyService {
                 .map(crate -> List.of(
                         "&7Key for " + crate.displayName() + "&7.",
                         "&8Right-click the matching crate to use."))
-                .orElse(List.of("&7MiraCrates key.", "&8Use on its matching crate."));
+                .orElse(List.of("&7ValkyriaCrates key.", "&8Use on its matching crate."));
     }
 
     private boolean consumePhysical(Player player, String keyId) {
