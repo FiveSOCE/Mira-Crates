@@ -56,28 +56,28 @@ jobs:
         run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraCrates_1.21.11-26.3
-          path: build/libs/MiraCrates_1.21.11-26.3.jar
+          name: ValkyriaCrates_1.21.11-26.3
+          path: build/libs/ValkyriaCrates_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="compat-modern-1.21.11-26.3"
-          JAR="build/libs/MiraCrates_1.21.11-26.3.jar"
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="build/libs/ValkyriaCrates_1.21.11-26.3.jar"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "MiraCrates v0.3.20" --notes "Integrates crate floating labels with DecentHolograms 2.10.2, replacing the old Holograms detection and marker-tagged TextDisplay entities."
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaCrates v0.3.20" --notes "Integrates crate floating labels with DecentHolograms 2.10.2, replacing the old Holograms detection and marker-tagged TextDisplay entities."
           fi
       - name: Verify published release asset
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="compat-modern-1.21.11-26.3"
-          JAR="MiraCrates_1.21.11-26.3.jar"
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="ValkyriaCrates_1.21.11-26.3.jar"
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$JAR"
           mkdir -p verified-release
           gh release download "$TAG" --pattern "$JAR" --dir verified-release --clobber
@@ -93,8 +93,8 @@ jobs:
           import re
           path = Path("README.md")
           content = path.read_text()
-          jar = "MiraCrates_1.21.11-26.3.jar"
-          tag = "compat-modern-1.21.11-26.3"
+          jar = "ValkyriaCrates_1.21.11-26.3.jar"
+          tag = "valkyria-modern-1.21.11-26.3"
           url = f"https://github.com/FiveSOCE/Mira-Crates/releases/download/{tag}/{jar}"
           row = f"| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `{jar}` | [Download modern JAR]({url}) |"
           content, count = re.subn(r"(?m)^\| \*\*Paper 1\.21\.11–26\.3\*\* \|.*$", lambda _: row, content)
@@ -107,5 +107,41 @@ jobs:
           git add README.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: publish verified MiraCrates 26.3 download [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Verify published release asset
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="ValkyriaCrates_1.21.11-26.3.jar"
+          gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$JAR"
+          mkdir -p verified-release
+          gh release download "$TAG" --pattern "$JAR" --dir verified-release --clobber
+          test -s "verified-release/$JAR"
+          sha256sum "verified-release/$JAR"
+      - name: Update modern download link after verification
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("README.md")
+          content = path.read_text()
+          url = "https://github.com/FiveSOCE/Valkyria-Crates/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCrates_1.21.11-26.3.jar"
+          row = "| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | \`ValkyriaCrates_1.21.11-26.3.jar\` | [Download modern ValkyriaCrates JAR](" + url + ") |"
+          content, count = re.subn(r"(?m)^\| \*\*Paper 1\.21\.11–26\.3\*\* \|.*$", lambda _: row, content)
+          if count != 1: raise SystemExit("Expected exactly one modern compatibility row")
+          content = re.sub(r"(?m)^\*\*Build status:\*\*.*$", "**Build status:** ValkyriaCrates passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.", content)
+          path.write_text(content)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: verified ValkyriaCrates modern JAR [skip ci]"
             git push origin HEAD:main
           fi
