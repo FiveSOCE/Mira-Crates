@@ -3,7 +3,7 @@ import java.security.MessageDigest
 
 plugins { java }
 
-group = "com.mira"
+group = "com.valkyria"
 version = "0.3.20"
 
 repositories {
@@ -34,7 +34,7 @@ fun downloadVerified(url: String, target: File, expectedSha256: String) {
 
 val downloadMiraDependencies by tasks.registering {
     doLast {
-        downloadVerified("https://github.com/FiveSOCE/Mira-core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar", miraCoreJar, miraCoreSha256)
+        downloadVerified("https://github.com/FiveSOCE/Valkyria-Core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar", miraCoreJar, miraCoreSha256)
         downloadVerified("https://github.com/FiveSOCE/Mira-Spawners/releases/download/v$miraSpawnersVersion/MiraSpawners-$miraSpawnersVersion.jar", miraSpawnersJar, miraSpawnersSha256)
     }
 }
@@ -63,7 +63,7 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test { useJUnitPlatform() }
 
-tasks.jar { archiveFileName.set("MiraCrates_1.21.11-26.3.jar") }
+tasks.jar { archiveFileName.set("ValkyriaCrates_1.21.11-26.3.jar") }
 
 
 tasks.processResources {
