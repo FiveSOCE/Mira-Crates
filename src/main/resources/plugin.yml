@@ -1,6 +1,7 @@
-name: MiraCrates
+name: ValkyriaCrates
+provides: [MiraCrates]
 version: ${version}
-main: com.mira.crates.MiraCratesPlugin
+main: com.valkyria.crates.ValkyriaCratesPlugin
 api-version: '1.21'
 authors: [FiveS]
 description: GUI-first crates with rare-win broadcasts, jackpot data and seasonal activation windows.
@@ -8,10 +9,10 @@ depend: [MiraCore]
 softdepend: [MiraSpawners, DecentHolograms, PlaceholderAPI, MiraNPC, MiraCosmetics]
 
 commands:
-  miracrates:
-    description: MiraCrates administration and diagnostics.
+  valkyriacrates:
+    description: ValkyriaCrates administration and diagnostics.
     usage: /miracrates [create|givecrate|remove|change|help]
-    aliases: [mcrates, mcrate]
+    aliases: [miracrates, mcrates, mcrate]
     permission: miracrates.admin
   mcrateskey:
     description: Give an online player a specific MiraCrates key.
@@ -21,7 +22,7 @@ commands:
 
 permissions:
   miracrates.admin:
-    description: Access to MiraCrates administration, editor, crate conversion and key tools.
+    description: Access to ValkyriaCrates administration, editor, crate conversion and key tools.
     default: op
   miracrates.use:
     description: Allows opening physical crates with a valid key.
