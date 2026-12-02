@@ -26,8 +26,8 @@ public final class CrateItemService {
     public CrateItemService(MiraCratesPlugin plugin, MiraCore core, DefinitionService definitions) {
         this.core = core;
         this.definitions = definitions;
-        this.itemCrateKey = new NamespacedKey(plugin, "crate-id");
-        this.blockCrateKey = new NamespacedKey(plugin, "placed-crate-id");
+        this.itemCrateKey = new NamespacedKey("miracrates", "crate-id");
+        this.blockCrateKey = new NamespacedKey("miracrates", "placed-crate-id");
     }
 
     public Optional<ItemStack> create(String crateId) {
@@ -39,7 +39,7 @@ public final class CrateItemService {
         ItemMeta meta = item.getItemMeta();
         meta.displayName(core.messages().parse(crate.displayName()).decoration(TextDecoration.ITALIC, false));
         meta.lore(List.of(
-                core.messages().parse("&7MiraCrates").decoration(TextDecoration.ITALIC, false),
+                core.messages().parse("&7ValkyriaCrates").decoration(TextDecoration.ITALIC, false),
                 core.messages().parse("&7Place this shulker to deploy the crate.").decoration(TextDecoration.ITALIC, false)
         ));
         meta.getPersistentDataContainer().set(itemCrateKey, PersistentDataType.STRING, crate.id());
