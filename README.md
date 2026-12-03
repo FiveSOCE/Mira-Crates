@@ -2,7 +2,7 @@
 
 Crate, key and reward engine for the Mira Paper server suite.
 
-MiraCrates provides deployable physical crates, configurable reward pools, Random and Choice opening modes, player previews, command/item rewards, multi-win openings, opening history, optional holograms and resource-pack-aware crate keys.
+MiraCrates provides deployable physical crates, configurable reward pools, Random and Choice opening modes, player previews, command/item rewards, multi-win openings, opening history, optional holograms and vanilla-material crate keys.
 
 ## Downloads and compatibility
 
@@ -12,7 +12,7 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCrates_1.21.11-26.3.jar` | [Download modern ValkyriaCrates JAR](https://github.com/FiveSOCE/Valkyria-Crates/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCrates_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaCrates passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
+**Build status:** v0.3.21 source updated; previous JAR remains available until CI publishes the replacement.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -124,11 +124,7 @@ Recent key tooling includes:
 
 Aliases for the direct grant command include `/mkeygive` and `/mcratekey`.
 
-Physical crate keys can use the permanent resource-pack model key:
-
-```text
-mira:crate_key
-```
+Physical crate keys use their configured vanilla material and persistent key identity.
 
 ## Commands
 
