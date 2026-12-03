@@ -12,7 +12,7 @@ MiraCrates provides deployable physical crates, configurable reward pools, Rando
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCrates_1.21.11-26.3.jar` | [Download modern ValkyriaCrates JAR](https://github.com/FiveSOCE/Valkyria-Crates/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCrates_1.21.11-26.3.jar) |
 
 
-**Build status:** v0.3.21 source updated; previous JAR remains available until CI publishes the replacement.
+**Build status:** ValkyriaCrates passed the configured modern compilation jobs and its correctly named release JAR was downloaded and verified in CI. In-game testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
